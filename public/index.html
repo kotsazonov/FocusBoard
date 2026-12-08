@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusBoard — Управление задачами</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ЛЕВАЯ НАВИГАЦИЯ -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-icon">F</span>
+            <span>focus<span class="logo-light">board</span></span>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+
+            <button class="nav-item active" data-filter="all">
+                <span class="nav-icon">▦</span>
+                <span>Все задачи</span>
+            </button>
+
+            <button class="nav-item" data-filter="active">
+                <span class="nav-icon">◷</span>
+                <span>Активные</span>
+            </button>
+
+            <button class="nav-item" data-filter="completed">
+                <span class="nav-icon">✓</span>
+                <span>Выполненные</span>
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-heading">МОИ КАТЕГОРИИ</p>
+
+            <button class="nav-item" data-category="Работа">
+                <span class="category-dot work"></span>
+                <span>Работа</span>
+            </button>
+
+            <button class="nav-item" data-category="Личное">
+                <span class="category-dot personal"></span>
+                <span>Личное</span>
+            </button>
+
+            <button class="nav-item" data-category="Учёба">
+                <span class="category-dot study"></span>
+                <span>Учёба</span>
+            </button>
+        </div>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">✦</div>
+            <h3>Время для важного</h3>
+            <p>Сосредоточься на главном. Остальное подождёт.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">U</div>
+            <div class="profile-info">
+                <strong>Мой профиль</strong>
+                <small>Личный планировщик</small>
+            </div>
+            <span class="profile-menu">···</span>
+        </div>
+
+    </aside>
+
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+    <main class="main-content">
+
+        <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Рабочее пространство</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong>Обзор</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date">
+                    <span class="date-icon">▣</span>
+                    <span id="currentDate"></span>
+                </div>
+
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    Focus mode
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ПРИВЕТСТВИЕ -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">ТВОЁ ПРОСТРАНСТВО ПРОДУКТИВНОСТИ</p>
+                <h1>Мои задачи<span class="title-dot">.</span></h1>
+                <p class="subtitle">
+                    Организуй дела, сохраняй фокус и двигайся к результатам.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+                <span>✦</span>
+            </div>
+
+        </section>
+
+
+        <!-- РАБОЧАЯ СЕТКА -->
+        <div class="dashboard-layout">
+
+            <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА -->
+            <div class="main-column">
+
+
+                <!-- СТАТИСТИКА -->
+                <section class="stats-grid">
+
+                    <div class="stat-card stat-total">
+                        <div class="stat-top">
+                            <span class="stat-label">Всего задач</span>
+                            <span class="stat-icon">▦</span>
+                        </div>
+                        <strong id="totalTasks">0</strong>
+                        <small>Все записи</small>
+                    </div>
+
+                    <div class="stat-card stat-active">
+                        <div class="stat-top">
+                            <span class="stat-label">В процессе</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <strong id="activeTasks">0</strong>
+                        <small>Ожидают выполнения</small>
+                    </div>
+
+                    <div class="stat-card stat-completed">
+                        <div class="stat-top">
+                            <span class="stat-label">Выполнено</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <strong id="completedTasks">0</strong>
+                        <small>Уже сделано</small>
+                    </div>
+
+                </section>
+
+
+                <!-- СОЗДАНИЕ ЗАДАЧИ -->
+                <section class="task-form-card">
+
+                    <div class="section-title">
+                        <div>
+                            <span class="eyebrow">НОВАЯ ЗАПИСЬ</span>
+                            <h2>Создать задачу</h2>
+                            <p>Добавь новое дело в свой план</p>
+                        </div>
+
+                        <div class="form-heading-icon">＋</div>
+                    </div>
+
+                    <form id="taskForm">
+
+                        <div class="form-group">
+                            <label for="taskTitle">Название задачи</label>
+                            <input
+                                type="text"
+                                id="taskTitle"
+                                placeholder="Что необходимо сделать?"
+                                required
+                                maxlength="255"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDescription">Описание</label>
+                            <textarea
+                                id="taskDescription"
+                                placeholder="Добавь детали или заметки..."
+                                rows="3"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="taskCategory">Категория</label>
+                                <select id="taskCategory">
+                                    <option value="Личное">Личное</option>
+                                    <option value="Работа">Работа</option>
+                                    <option value="Учёба">Учёба</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskPriority">Приоритет</label>
+                                <select id="taskPriority">
+                                    <option value="low">Низкий</option>
+                                    <option value="medium" selected>Средний</option>
+                                    <option value="high">Высокий</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskDueDate">Срок выполнения</label>
+                                <input type="date" id="taskDueDate">
+                            </div>
+
+                        </div>
+
+                        <div class="form-footer">
+                            <span class="form-hint">* Обязательное поле — название</span>
+
+                            <button type="submit" class="add-task-button">
+                                <span>＋</span>
+                                Добавить задачу
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- СПИСОК ЗАДАЧ -->
+                <section class="tasks-section">
+
+                    <div class="tasks-header">
+
+                        <div>
+                            <span class="eyebrow">ТВОЙ ПЛАН</span>
+                            <h2>Список задач</h2>
+                            <p id="tasksCount">Загрузка задач...</p>
+                        </div>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="⌕  Поиск задач..."
+                        >
+
+                    </div>
+
+
+                    <div class="sort-container">
+                        <label for="sortSelect">Сортировать:</label>
+
+                        <select id="sortSelect">
+                            <option value="newest">Сначала новые</option>
+                            <option value="priority">По приоритету</option>
+                            <option value="dueDate">По сроку выполнения</option>
+                        </select>
+                    </div>
+
+
+                    <div class="task-list" id="taskList">
+
+                        <div class="loading-message">
+                            Загружаем задачи...
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- ПРАВАЯ ИНФОРМАЦИОННАЯ ПАНЕЛЬ -->
+            <aside class="right-panel">
+
+
+                <!-- ПРОГРЕСС -->
+                <section class="progress-card">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">ТВОИ РЕЗУЛЬТАТЫ</span>
+                            <h2>Общий прогресс</h2>
+                        </div>
+
+                        <span class="panel-menu">···</span>
+                    </div>
+
+                    <div class="progress-visual">
+
+                        <div class="progress-circle">
+                            <div class="progress-circle-inner">
+                                <strong id="progressPercent">0%</strong>
+                                <span>готово</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+
+                    <p class="progress-description">
+                        Каждая выполненная задача приближает тебя к цели.
+                    </p>
+
+                </section>
+
+
+                <!-- ФОКУС -->
+                <section class="focus-card">
+
+                    <div class="focus-card-top">
+                        <span class="focus-star">✦</span>
+                        <span class="focus-tag">FOCUS TIP</span>
+                    </div>
+
+                    <h3>Сосредоточься на главном</h3>
+
+                    <p>
+                        Не обязательно делать всё сразу. Начни с одной важной задачи.
+                    </p>
+
+                    <div class="focus-decoration">
+                        <span>FOCUS</span>
+                        <span>01 / 01</span>
+                    </div>
+
+                </section>
+
+
+                <!-- ПРИОРИТЕТЫ -->
+                <section class="priority-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">ОРГАНИЗАЦИЯ</span>
+                            <h2>Приоритеты</h2>
+                        </div>
+                    </div>
+
+                    <div class="priority-info">
+                        <span class="priority-indicator priority-indicator-high"></span>
+                        <div>
+                            <strong>Высокий</strong>
+                            <small>Требует внимания</small>
+                        </div>
+                    </div>
+
+                    <div class="priority-info">
+                        <span class="priority-indicator priority-indicator-medium"></span>
+                        <div>
+                            <strong>Средний</strong>
+                            <small>Обычные задачи</small>
+                        </div>
+                    </div>
+
+                    <div class="priority-info">
+                        <span class="priority-indicator priority-indicator-low"></span>
+                        <div>
+                            <strong>Низкий</strong>
+                            <small>Можно выполнить позже</small>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <div class="right-panel-footer">
+                    <span>FOCUSBOARD</span>
+                    <span>MAKE IT HAPPEN.</span>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
